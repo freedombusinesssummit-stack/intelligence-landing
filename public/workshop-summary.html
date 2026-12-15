@@ -28,8 +28,8 @@
     .hero{position:relative;overflow:hidden;padding-block:clamp(52px,8vw,104px) clamp(44px,6vw,76px)}
     .hero::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,#f0f0ee 1px,transparent 1px),linear-gradient(to bottom,#f0f0ee 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 68% 28%,#000 0%,transparent 74%)}
     .hero .wrap{position:relative}
-    .hero h1{font-size:clamp(30px,5.5vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0 0 20px;white-space:nowrap}
-    .hero p{margin:0 0 16px;color:var(--muted);font-size:clamp(19px,2.2vw,26px);font-weight:700;line-height:1.25;letter-spacing:-.025em;max-width:38ch}
+    .hero h1{font-size:clamp(30px,5.5vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0 0 20px;max-width:22ch;text-wrap:balance}
+    .hero h2{margin:0 0 12px;color:var(--ink-2);font-size:clamp(19px,2.2vw,26px);letter-spacing:-.02em}
     .hero time{font-size:14px;font-weight:650;color:var(--ink-2)}
     .hl{background:linear-gradient(var(--lime),var(--lime)) 0 88% / 100% .32em no-repeat;padding-inline:.08em}
     section{padding-block:clamp(42px,6vw,82px);border-top:1px solid var(--line);scroll-margin-top:68px}
@@ -47,7 +47,7 @@
     .topics,.survey,.firms{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
     .topics article,.survey article{padding:18px 0;border-top:1px solid var(--line)}
     .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:10px 0 0}
-    .chips li{padding:5px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:620;background:#fff}
+    .chips li{padding:5px 10px;border:1px solid var(--line);border-radius:4px;font-size:13px;font-weight:620;background:#fff}
     .checks{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:0;margin:12px 0 0}
     .checks li{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.35}
     .tick{width:17px;height:17px;flex:none;border:1px solid #72b827;border-radius:4px;background:var(--lime);display:grid;place-items:center}
@@ -58,8 +58,13 @@
     img.avatar{filter:grayscale(100%)}
     .member{display:block;color:var(--ink-2);font-size:14px}
     .firm-link{display:inline-block;font-size:13px;margin-top:3px}
-    .host{max-width:34rem;margin-bottom:32px}
-    .host strong{display:block}
+    .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+    blockquote{margin:0;padding:16px;border:1px solid var(--line);border-radius:8px}
+    blockquote p{margin:0;color:var(--ink);font-weight:650}
+    blockquote footer{border:0;padding:12px 0 0;font-size:13px}
+    .registrations{margin-top:32px}
+    .registrations .chips{margin-top:16px}
+    @media(max-width:680px){.quotes{grid-template-columns:1fr}}
     footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:14px}
     @media(max-width:680px){.topics,.survey,.firms{grid-template-columns:1fr}.timeline li{grid-template-columns:98px 1fr;gap:8px}}
     @media(max-width:360px){.brand span{display:none}.checks{grid-template-columns:1fr}}
@@ -75,15 +80,16 @@
   <main>
     <div class="hero">
       <div class="wrap">
-        <h1>Workshop <span class="hl">Summary</span></h1>
-        <p>How to Build a Client Acquisition System for Investment Migration Firms</p>
-        <time datetime="2026-12-15">15 December 2026</time>
+        <h1>How to Build a <span class="hl">Client Acquisition System</span> for Investment Migration Firms</h1>
+        <h2>Workshop Summary and Recording</h2>
+        <time datetime="2026-12-15T15:00:00+00:00">15 December 2026 · 15:00 Lisbon</time> <span class="note">· Full session recording: 1h 12m</span>
       </div>
     </div>
     <section id="replay" aria-labelledby="replay-title">
       <div class="wrap">
         <div class="replay">
-          <h2 id="replay-title">Workshop excerpt</h2>
+          <h2 id="replay-title">Workshop Video Recording</h2>
+          <p class="note">Preview excerpt · 25 seconds</p>
           <video controls playsinline preload="none" poster="/workshop-summary-assets/poster.jpg" aria-label="Workshop excerpt on client acquisition costs">
             <source src="/workshop-summary-assets/excerpt.mp4" type="video/mp4">
             <track kind="captions" src="/workshop-summary-assets/excerpt.vtt" srclang="en" label="English">
@@ -119,6 +125,11 @@
         <article><h3>Measure the whole funnel</h3><p>The example used $5,000 in monthly media spend, about 360 registrations and 126 completed surveys, or roughly $40 per completed survey. Track consultations and signed clients too, using your own conversion rates to calculate acquisition cost.</p></article>
         <article><h3>Keep ownership and test in stages</h3><p>In the Q&A we discussed running ads through the firm’s own business accounts, retaining the data and reporting, and optimising one paid channel before adding others. The group also compared direct enquiries with agent-led referrals.</p></article>
       </div>
+      <div class="quotes" aria-label="Highlights from the discussion">
+        <blockquote><p>“How we can work with ads and other digital means to acquire clients.”</p><footer>Soulla Dionysiou · S. Dionysiou &amp; Partners LLC · 11:02</footer></blockquote>
+        <blockquote><p>“Mainly we do the B2B business model, so we have the referral clients from our partners.”</p><footer>Eric Li · Hellenic Investment Fund · 36:46</footer></blockquote>
+        <blockquote><p>“What is the recommended budget for each platform? For USA, for example?”</p><footer>Natia Tsutskhashvili · AE Business Advisors · 1:06:18</footer></blockquote>
+      </div>
       </div>
     </section>
     <section aria-labelledby="survey-title">
@@ -126,21 +137,16 @@
         <h2 id="survey-title">Who took part</h2>
         <p class="note">Based on workshop introductions and optional attendee survey responses.</p>
         <div class="survey">
-          <article><h3>Countries and regions represented</h3><ul class="chips"><li>Cyprus</li><li>Greece</li><li>Malta</li><li>Portugal</li><li>United States</li><li>Caribbean</li></ul></article>
+          <article><h3>Countries and regions represented</h3><ul class="chips"><li>🇨🇾 Cyprus</li><li>🇬🇷 Greece</li><li>🇲🇹 Malta</li><li>🇵🇹 Portugal</li><li>🇺🇸 United States</li><li>🌎 Caribbean</li></ul></article>
           <article><h3>Annual revenue bands reported</h3><ul class="chips"><li>Under US$500k</li><li>US$500k–$2m</li><li>US$2m–$10m</li></ul></article>
-          <article><h3>Programmes and services</h3><ul class="chips"><li>U.S. EB-5</li><li>Greek Golden Visa</li><li>European residency</li><li>Caribbean citizenship by investment</li><li>Relocation advisory</li><li>Company formation</li><li>Tax and corporate advisory</li></ul></article>
+          <article><h3>Programmes and services</h3><ul class="chips"><li>🇺🇸 U.S. EB-5</li><li>🇬🇷 Greek Golden Visa</li><li>🇪🇺 European residency</li><li>🌎 Caribbean citizenship by investment</li><li>Relocation advisory</li><li>Company formation</li><li>Tax and corporate advisory</li></ul></article>
           <article><h3>How firms find clients</h3><ul class="checks"><li><span class="tick" aria-hidden="true"></span>Referrals</li><li><span class="tick" aria-hidden="true"></span>Agent partnerships</li><li><span class="tick" aria-hidden="true"></span>Paid advertising</li><li><span class="tick" aria-hidden="true"></span>Website enquiries</li><li><span class="tick" aria-hidden="true"></span>SEO and content</li><li><span class="tick" aria-hidden="true"></span>Events and conferences</li><li><span class="tick" aria-hidden="true"></span>Outbound outreach</li></ul></article>
         </div>
       </div>
     </section>
     <section id="companies" aria-labelledby="companies-title">
       <div class="wrap">
-        <h2>Workshop host</h2>
-        <div class="host">
-          <img class="avatar" src="/workshop-summary-assets/denys.jpg" width="56" height="56" alt="">
-          <div><strong>Denys Dovgal</strong><span class="member">Founder, Freedom Business Summit</span><a class="firm-link" href="https://fsummit.net/">fsummit.net</a></div>
-        </div>
-        <h2 id="companies-title">Companies represented in the discussion</h2>
+        <h2 id="companies-title">Companies and representatives in the discussion</h2>
         <ul class="firms">
           <li><img class="avatar" src="/workshop-summary-assets/natia.jpg" width="56" height="56" alt="" loading="lazy"><div><strong>AE Business Advisors</strong><span class="member">Natia Tsutskhashvili · Malta representative</span><a class="firm-link" href="https://ae.com.mt/about">ae.com.mt</a></div></li>
           <li><img class="avatar" src="/workshop-summary-assets/carla.jpg" width="56" height="56" alt="" loading="lazy"><div><strong>CARICOM Attorneys-at-Law</strong><span class="member">Carla Briggs · Caribbean representative</span><a class="firm-link" href="https://caricomattorneys.com/">caricomattorneys.com</a></div></li>
@@ -150,6 +156,20 @@
           <li><span class="avatar" aria-hidden="true">EL</span><div><strong>Hellenic Investment Fund Co IKE</strong><span class="member">Eric Li (Hui Li) · Founder and CEO, Greece</span><a class="firm-link" href="https://www.hifgr.com/">hifgr.com</a></div></li>
           <li><img class="avatar" src="/workshop-summary-assets/kaisha.jpg" width="56" height="56" alt="" loading="lazy"><div><strong>Caribbean Legal and Project Advisory</strong><span class="member">Kaisha Ince · Managing Director, Caribbean</span><a class="firm-link" href="https://fsummit.net/speakers/">FBS speaker profile</a></div></li>
         </ul>
+        <div class="registrations">
+          <h3>Other organisations recorded at registration</h3>
+          <p class="note">These organisations appear in the registration list. Live attendance has yet to be verified.</p>
+          <ul class="chips">
+            <li>ACH</li><li>Acumum Legal &amp; Advisory</li><li>Apex Capital Partners</li><li>CCS</li><li>FPB</li><li>Ganey Law Group</li><li>John Brookes Law</li><li>LCA</li><li>Lkn</li><li>Stelmakh &amp; Associates</li><li>Tandem</li><li>World Gate</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="offer-title">
+      <div class="wrap">
+        <h2 id="offer-title">Workshop implementation offer</h2>
+        <p>The implementation discussed includes the registration funnel, workshop presentation, lead qualification and CRM export. The first workshop and an initial target of about 100 registrations are part of the rollout. Media spend is separate.</p>
+        <p class="note"><a href="mailto:denis@fsummit.net?subject=Workshop%20implementation%20offer">Ask about current terms</a></p>
       </div>
     </section>
   </main>
