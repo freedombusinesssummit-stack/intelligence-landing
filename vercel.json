@@ -20,7 +20,7 @@
   "rewrites": [
     {
       "source": "/workshop-summary",
-      "destination": "/workshop-summary.html"
+      "destination": "https://workshop-eight-phi.vercel.app/workshop/summary"
     },
     {
       "source": "/calc",
