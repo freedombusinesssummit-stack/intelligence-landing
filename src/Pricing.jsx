@@ -54,6 +54,7 @@ const css = `
   .setup-price{font-size:52px;font-weight:900;letter-spacing:-0.04em;color:var(--black);line-height:1;}
   .setup-price-lbl{font-size:15px;color:var(--muted);padding-bottom:10px;font-weight:500;}
   .setup-desc{font-size:13px;color:var(--text2);}
+  .setup-next{display:inline-block;align-self:flex-start;font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--black);background:var(--lime);padding:4px 10px;border-radius:6px;margin:8px 0;}
   .setup-right{padding:28px 32px;background:var(--white);border-left:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:260px;text-align:left;}
   .setup-right-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
   .setup-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text);}
@@ -453,7 +454,15 @@ export default function PricingPage() {
                 <div className="setup-price-new">{setupFee}</div>
                 <div className="setup-price-lbl">once</div>
               </div>
-              <div className="setup-desc"><strong>{setupTerms}</strong><br/>Charged after discovery call · before go-live</div>
+              {workshopRate ? (
+                <>
+                  <div className="setup-desc"><strong>Through 31 December 2026</strong></div>
+                  <div className="setup-next">€3,950 from 1 January 2027</div>
+                  <div className="setup-desc">Charged after discovery call · before go-live</div>
+                </>
+              ) : (
+                <div className="setup-desc"><strong>{setupTerms}</strong><br/>Charged after discovery call · before go-live</div>
+              )}
             </div>
             <div className="setup-right">
               <div className="setup-right-label">What's included</div>
@@ -469,12 +478,12 @@ export default function PricingPage() {
           <div className="founding-banner-left">
             <div className="founding-badge">Founding Members</div>
             <div className="founding-text">
-              Special pricing locked for <strong>1 year</strong> — available for the first 10 partners only.
+              Special pricing locked until <strong>31 December 2026</strong>. Available for <strong>3 partners only</strong>.
               The founding rate applies to the monthly plan.
             </div>
           </div>
           <div className="founding-spots">
-            <span className="founding-spots-num">7</span>
+            <span className="founding-spots-num">3</span>
             <span>spots<br/>left</span>
           </div>
         </div>
@@ -602,12 +611,12 @@ export default function PricingPage() {
           <div className="founding-banner-left">
             <div className="founding-badge">Founding Members</div>
             <div className="founding-text">
-              Special pricing locked for <strong>1 year</strong> — available for the first 10 partners only.
+              Special pricing locked until <strong>31 December 2026</strong>. Available for <strong>3 partners only</strong>.
               The founding rate applies to the monthly plan.
             </div>
           </div>
           <div className="founding-spots">
-            <span className="founding-spots-num">7</span>
+            <span className="founding-spots-num">3</span>
             <span>spots<br/>left</span>
           </div>
         </div>
