@@ -2,11 +2,10 @@ import { useState, useEffect, useRef } from "react";
 
 /* ──────────────────────────────────────────────
    FBS INTELLIGENCE — HOMEPAGE V2 (for approval)
-   Positioning: Growth marketing agency / services for
-   global mobility & investment migration firms.
-   Core product: Qualified leads & appointments.
-   Method: we package the offer and build the funnel.
-   Self-contained, scoped to .v2 — does not touch "/".
+   Offer-first positioning: "We deliver qualified
+   leads and appointments" for investment migration
+   & global mobility firms. Self-contained, scoped to
+   .v2 — does not touch the live homepage "/".
    ────────────────────────────────────────────── */
 
 const PRIMARY_DEMO = "https://platform.fsummit.net/demo";
@@ -18,26 +17,19 @@ const PIPELINE = [
   { initials: "D. H.", geo: "🇺🇸 USA", prog: "Portugal Golden Visa", tier: "WARM", tierCls: "warm", score: 61, appt: "Booked · Thu 09:00" },
 ];
 
-const PILLARS = [
-  {
-    n: "01",
-    t: "We package your offer",
-    d: "We turn your programme into an offer that converts — positioning, the workshop, the message, and the ideal-client profile behind it. The thing prospects actually say yes to.",
-    items: ["Offer & positioning", "Ideal Client Profile", "Workshop / event angle"],
-  },
-  {
-    n: "02",
-    t: "We build the funnel",
-    d: "Video ads, landing page, the 14-question Global Mobility Survey, scoring, email sequences and the booking flow — built, tested and running. One system, end to end.",
-    items: ["Paid video ads", "Landing + survey", "Scoring + email + booking"],
-  },
-  {
-    n: "03",
-    t: "You get leads & appointments",
-    d: "Scored, verified prospects and booked appointments land in your pipeline — exclusively for your jurisdiction and your offer. Your expert does what your expert does best: close.",
-    items: ["Scored lead + Advisor Brief", "Appointment on your calendar", "The list stays yours"],
-  },
+/* The system — from ad to a booked appointment */
+const SYSTEM = [
+  { n: "01", icon: "globe", t: "Targeted ads", d: "Paid video reaches your ideal clients by jurisdiction and profile." },
+  { n: "02", icon: "play", t: "Warm-up funnel", d: "A landing page and short video where prospects get to know your offer." },
+  { n: "03", icon: "check", t: "Qualification & booking", d: "The Global Mobility Survey scores and qualifies them before they pick a time." },
+  { n: "04", icon: "chat", t: "Pre-meeting follow-up", d: "Confirmations and reminders by email and WhatsApp — so they show." },
+  { n: "05", icon: "users", t: "Booked appointment", d: "They arrive warm, pre-qualified and ready to talk with your advisor." },
 ];
+
+const COMPARE = {
+  bad: ["Go cold before you call them", "Rarely answer the phone", "Forget they ever signed up", "Low close rate"],
+  good: ["Pre-qualified before they book", "Pick a time that suits them", "Confirmed and reminded automatically", "Show up warm and ready to talk"],
+};
 
 const DELIVERABLES = [
   {
@@ -48,68 +40,43 @@ const DELIVERABLES = [
   {
     tag: "DELIVERABLE 02",
     t: "Booked appointments",
-    d: "Verified prospects booked straight into your calendar and your workshop — not a name to chase, a conversation that's already scheduled. Your advisors spend their time closing, not qualifying.",
-  },
-  {
-    tag: "YOURS TO KEEP",
-    t: "A segmented list that compounds",
-    d: "The audience we build is your asset. Every campaign adds to a segmented, opted-in list you own outright — so each month starts further ahead than the last.",
+    d: "Verified prospects booked straight into your calendar — not a name to chase, a conversation that's already scheduled. Your advisors spend their time closing, not qualifying.",
   },
 ];
 
 const WHO = [
-  {
-    badge: "Proven",
-    tone: "proven",
-    t: "Investment migration & global mobility",
-    d: "Citizenship, residency and golden-visa firms. Our core market — tested with US investors for Malta and Portugal.",
-  },
-  {
-    badge: "Same model",
-    tone: "same",
-    t: "Company incorporation & licensing",
-    d: "Cross-border company formation, licensing and corporate structuring for international founders.",
-  },
-  {
-    badge: "Same model",
-    tone: "same",
-    t: "Fintech, payments & banking",
-    d: "Account opening, payments and banking introductions for globally mobile clients and businesses.",
-  },
-  {
-    badge: "Same model",
-    tone: "same",
-    t: "Tax & wealth structuring",
-    d: "High-ticket cross-border tax, wealth and estate structuring — the same funnel, scoped to your market.",
-  },
+  { badge: "Proven", tone: "proven", t: "Investment migration & global mobility", d: "Citizenship, residency and golden-visa firms. Our core market — tested with US investors for Malta and Portugal." },
+  { badge: "Same model", tone: "same", t: "Company incorporation & licensing", d: "Cross-border company formation, licensing and corporate structuring for international founders." },
+  { badge: "Same model", tone: "same", t: "Fintech, payments & banking", d: "Account opening, payments and banking introductions for globally mobile clients and businesses." },
+  { badge: "Same model", tone: "same", t: "Tax & wealth structuring", d: "High-ticket cross-border tax, wealth and estate structuring — the same funnel, scoped to your market." },
+];
+
+/* Jurisdictions our campaigns generate demand for */
+const JURISDICTIONS = [
+  { f: "🇵🇹", n: "Portugal" }, { f: "🇲🇹", n: "Malta" }, { f: "🇬🇷", n: "Greece" }, { f: "🇪🇸", n: "Spain" },
+  { f: "🇨🇾", n: "Cyprus" }, { f: "🇦🇪", n: "UAE" }, { f: "🇹🇷", n: "Türkiye" }, { f: "🇬🇩", n: "Grenada" },
+  { f: "🇰🇳", n: "St. Kitts & Nevis" }, { f: "🇩🇲", n: "Dominica" }, { f: "🇦🇬", n: "Antigua & Barbuda" }, { f: "🇱🇨", n: "Saint Lucia" },
+  { f: "🇻🇺", n: "Vanuatu" }, { f: "🇲🇪", n: "Montenegro" }, { f: "🇺🇸", n: "USA (EB-5)" }, { f: "🇬🇧", n: "UK" },
 ];
 
 const FAQ = [
-  {
-    q: "Are you an agency or a lead list?",
-    a: "An agency. We don't resell a shared pool — we build and run a growth engine for your firm. The leads and appointments it produces are exclusively yours, for your jurisdiction and your offer.",
-  },
-  {
-    q: "What do I actually receive?",
-    a: "Qualified leads and booked appointments. Each lead arrives scored (Global Mobility Score 0–100), with a full Advisor Brief, consent record and attribution — and, where it fits your flow, an appointment already on your calendar.",
-  },
-  {
-    q: "How long until the first leads?",
-    a: "Setup takes 4–8 weeks. Your first workshop runs — and your first qualified leads and appointments arrive — toward the end of that window. The setup fee covers the build and the first workshop.",
-  },
-  {
-    q: "What does it cost per lead?",
-    a: "We work to an expected cost per qualified lead — an economics forecast for your specific market, not a fixed tariff. Once we scope your jurisdiction and offer, we send a per-market estimate within 48 hours.",
-  },
-  {
-    q: "Who pays for the ads?",
-    a: "Media budget is paid directly by you to the ad platforms. We build, run and optimise the funnel; the spend and the audience it builds stay under your name.",
-  },
-  {
-    q: "Do you work outside investment migration?",
-    a: "Yes — the same model extends to adjacent high-ticket cross-border services. Investment migration is where it's proven; other verticals run the same funnel, scoped to the market.",
-  },
+  { q: "What exactly do I receive?", a: "Qualified leads and booked appointments. Each lead arrives scored (Global Mobility Score 0–100) with a full Advisor Brief, consent record and attribution — and, where it fits your flow, an appointment already on your calendar." },
+  { q: "How is this different from buying leads?", a: "We don't resell a shared pool. We build and run the whole system — ads, funnel, qualification and booking — for your firm. Everything it produces is exclusively yours, for your jurisdiction and your offer." },
+  { q: "How long until the first results?", a: "Setup takes 4–8 weeks. Your first campaign runs — and your first qualified leads and appointments arrive — toward the end of that window. The setup fee covers the build and the first campaign." },
+  { q: "What does it cost per lead?", a: "We work to an expected cost per qualified lead — an economics forecast for your specific market, not a fixed tariff. Once we scope your jurisdiction and offer, we send a per-market estimate within 48 hours." },
+  { q: "Who pays for the ads?", a: "Media budget is paid directly by you to the ad platforms. We build, run and optimise the funnel; the spend and the audience it builds stay under your name." },
+  { q: "Do you work outside investment migration?", a: "Yes — the same system extends to adjacent high-ticket cross-border services. Investment migration is where it's proven; other verticals run the same funnel, scoped to the market." },
 ];
+
+function SysIcon({ name }) {
+  const c = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" };
+  if (name === "globe") return (<svg {...c}><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18" /></svg>);
+  if (name === "play") return (<svg {...c}><path d="M8 5l11 7-11 7z" /></svg>);
+  if (name === "check") return (<svg {...c}><circle cx="12" cy="12" r="9" /><path d="M8.5 12l2.2 2.2L15.5 9.5" /></svg>);
+  if (name === "chat") return (<svg {...c}><path d="M21 14a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z" /></svg>);
+  if (name === "users") return (<svg {...c}><circle cx="9" cy="8" r="3" /><path d="M3.5 20c0-3 2.8-5 5.5-5s5.5 2 5.5 5" /><path d="M16.5 5.6a3 3 0 0 1 0 4.8M20.5 20c0-2.4-1.4-4-3.4-4.6" /></svg>);
+  return null;
+}
 
 export default function HomeV2() {
   const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", role: "", jurisdiction: "" });
@@ -123,7 +90,7 @@ export default function HomeV2() {
   };
 
   useEffect(() => {
-    document.title = "FBS Intelligence — Growth marketing for global mobility firms";
+    document.title = "FBS Intelligence — Qualified leads & appointments for global mobility firms";
     const onScroll = () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(h > 0 ? Math.min((window.scrollY / h) * 100, 100) : 0);
@@ -165,22 +132,13 @@ export default function HomeV2() {
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${MAILERLITE_TOKEN}` },
         body: JSON.stringify({
           email: form.email,
-          fields: {
-            name: firstName,
-            last_name: lastName,
-            company: form.company,
-            phone: form.phone || "",
-            jurisdiction: form.jurisdiction || "",
-            firm_type: form.role || "",
-          },
+          fields: { name: firstName, last_name: lastName, company: form.company, phone: form.phone || "", jurisdiction: form.jurisdiction || "", firm_type: form.role || "" },
         }),
       });
       const subData = await subRes.json();
       const subscriberId = subData?.data?.id;
       if (subscriberId) {
-        const groupsRes = await fetch("https://connect.mailerlite.com/api/groups?limit=50", {
-          headers: { Authorization: `Bearer ${MAILERLITE_TOKEN}` },
-        });
+        const groupsRes = await fetch("https://connect.mailerlite.com/api/groups?limit=50", { headers: { Authorization: `Bearer ${MAILERLITE_TOKEN}` } });
         const groupsData = await groupsRes.json();
         const group = groupsData?.data?.find((g) => g.name === "FBS Intelligence Landing");
         if (group) {
@@ -212,9 +170,9 @@ export default function HomeV2() {
             <span className="v2-logo-tag">v2 preview</span>
           </div>
           <div className="v2-nav-right">
-            <button className="v2-navlink" onClick={() => scrollTo("services")}>Services</button>
-            <button className="v2-navlink" onClick={() => scrollTo("method")}>How we work</button>
-            <button className="v2-navlink" onClick={() => scrollTo("who")}>Who it's for</button>
+            <button className="v2-navlink" onClick={() => scrollTo("system")}>The system</button>
+            <button className="v2-navlink" onClick={() => scrollTo("compare")}>Why us</button>
+            <button className="v2-navlink" onClick={() => scrollTo("jurisdictions")}>Jurisdictions</button>
             <button className="v2-navlink" onClick={() => scrollTo("faq")}>FAQ</button>
             <button className="v2-navbtn" onClick={() => scrollTo("apply")}>Apply</button>
           </div>
@@ -227,18 +185,18 @@ export default function HomeV2() {
         <div className="v2-hero-grid" />
         <div className="v2-wrap v2-hero-inner">
           <div className="v2-pill fade-up">
-            <span className="v2-pill-badge">GROWTH MARKETING</span>
-            <span className="v2-pill-text">for global mobility &amp; investment migration firms</span>
+            <span className="v2-pill-badge">QUALIFIED LEADS &amp; APPOINTMENTS</span>
+            <span className="v2-pill-text">for investment migration &amp; global mobility firms</span>
           </div>
 
           <h1 className="fade-up fade-up-1">
-            Growth marketing that delivers <span className="v2-accent">qualified leads &amp; appointments</span>
+            We deliver <span className="v2-accent">qualified leads and appointments</span>
           </h1>
           <p className="v2-hero-sub fade-up fade-up-2">
-            We package your offer and build the funnel. You get scored, verified prospects — and appointments booked straight into your calendar.
+            Investment migration and global mobility — pre-qualified prospects booked straight into your calendar, ready to talk.
           </p>
           <p className="v2-hero-desc fade-up fade-up-3">
-            FBS Intelligence is the growth team for citizenship, residency and global mobility firms. Not a lead list — a complete acquisition engine, built and run for your jurisdiction and your offer.
+            Not a lead list. We build and run the whole system that fills your pipeline — ads, funnel, qualification and booking — exclusively for your jurisdiction and your offer.
           </p>
 
           <div className="v2-hero-actions fade-up fade-up-4">
@@ -298,35 +256,79 @@ export default function HomeV2() {
       <div className="v2-marquee">
         <div className="v2-marquee-track">
           {[...Array(2)].flatMap((_, k) =>
-            ["Offer packaging", "Funnel build", "Paid video ads", "Global Mobility Survey", "Lead scoring", "Booked appointments", "Exclusive lead flow", "Your list, your asset"].map((t, i) => (
+            ["Targeted ads", "Warm-up funnel", "Qualified & scored", "Booked appointments", "Pre-meeting reminders", "Shows up warm", "Exclusive to you", "Your list, your asset"].map((t, i) => (
               <span key={`${k}-${i}`} className="v2-marquee-item">{t}<span className="v2-marquee-dot">·</span></span>
             ))
           )}
         </div>
       </div>
 
-      {/* POSITIONING STRIP */}
-      <section className="v2-strip">
+      {/* THE SYSTEM */}
+      <section className="v2-section v2-section-off" id="system">
         <div className="v2-wrap">
           <Reveal>
-            <div className="v2-strip-eyebrow"><span className="v2-eline" />A growth agency, not a marketplace</div>
-            <h2 className="v2-strip-h">
-              Most firms are handed a <span className="v2-gray">list of names to chase</span>. We hand you a system that delivers conversations.
-            </h2>
-            <p className="v2-strip-p">
-              The product is simple: <strong>qualified leads and booked appointments</strong>. The way we get there is a funnel we package around your offer and run end to end — so your advisors spend their hours closing, not prospecting.
-            </p>
+            <div className="v2-eyebrow"><span className="v2-eline" />The system</div>
+            <h2 className="v2-h2">From an ad to a booked appointment.</h2>
+            <p className="v2-lead">One engine, built and run for your firm — every step designed to turn a cold click into a warm conversation.</p>
+          </Reveal>
+          <Reveal>
+            <div className="v2-sys-track">
+              <div className="v2-sys-cols">
+                {SYSTEM.map((s, i) => (
+                  <div key={i} className="v2-sys-col">
+                    <span className="v2-sys-dot" />
+                    <div className="v2-sys-card">
+                      <div className="v2-sys-cardhead">
+                        <span className="v2-sys-icon"><SysIcon name={s.icon} /></span>
+                        <span className="v2-sys-n">{s.n}</span>
+                      </div>
+                      <h3>{s.t}</h3>
+                      <p>{s.d}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* SERVICES / DELIVERABLES */}
+      {/* WHY APPOINTMENTS, NOT JUST LEADS */}
+      <section className="v2-section" id="compare">
+        <div className="v2-wrap">
+          <Reveal>
+            <div className="v2-eyebrow"><span className="v2-eline" />Why appointments</div>
+            <h2 className="v2-h2">Appointments, <span className="v2-gray">not just leads.</span></h2>
+            <p className="v2-lead">A list of names is where most agencies stop. We keep going — to the conversation.</p>
+          </Reveal>
+          <div className="v2-compare">
+            <Reveal>
+              <div className="v2-cmp v2-cmp-bad">
+                <div className="v2-cmp-label">Raw leads</div>
+                <ul>
+                  {COMPARE.bad.map((x, i) => (<li key={i}><span className="v2-cmp-dash">—</span>{x}</li>))}
+                </ul>
+              </div>
+            </Reveal>
+            <Reveal delay={90}>
+              <div className="v2-cmp v2-cmp-good">
+                <div className="v2-cmp-label">Booked appointments</div>
+                <ul>
+                  {COMPARE.good.map((x, i) => (<li key={i}><span className="v2-cmp-check">✓</span>{x}</li>))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* DELIVERABLES */}
       <section className="v2-section v2-section-off" id="services">
         <div className="v2-wrap">
           <Reveal>
             <div className="v2-eyebrow"><span className="v2-eline" />What you get</div>
-            <h2 className="v2-h2">Two deliverables. One compounding asset.</h2>
-            <p className="v2-lead">Everything we build points at the same outcome — prospects worth your advisors' time.</p>
+            <h2 className="v2-h2">Two deliverables. One outcome.</h2>
+            <p className="v2-lead">Everything we build points at the same thing — prospects worth your advisors' time, interested in your jurisdiction.</p>
           </Reveal>
           <div className="v2-deliver-grid">
             {DELIVERABLES.map((d, i) => (
@@ -335,33 +337,6 @@ export default function HomeV2() {
                   <div className="v2-deliver-tag">{d.tag}</div>
                   <h3>{d.t}</h3>
                   <p>{d.d}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* METHOD / HOW WE WORK */}
-      <section className="v2-section" id="method">
-        <div className="v2-wrap">
-          <Reveal>
-            <div className="v2-eyebrow"><span className="v2-eline" />How we work</div>
-            <h2 className="v2-h2">We package the offer. We build the funnel. You get appointments.</h2>
-            <p className="v2-lead">Three moves, run as one engine — not a menu of services you have to stitch together.</p>
-          </Reveal>
-          <div className="v2-pillars">
-            {PILLARS.map((p, i) => (
-              <Reveal key={i} delay={i * 80}>
-                <div className="v2-pillar">
-                  <div className="v2-pillar-n">{p.n}</div>
-                  <h3>{p.t}</h3>
-                  <p>{p.d}</p>
-                  <ul className="v2-pillar-list">
-                    {p.items.map((it, j) => (
-                      <li key={j}><span className="v2-check">✓</span>{it}</li>
-                    ))}
-                  </ul>
                 </div>
               </Reveal>
             ))}
@@ -385,8 +360,8 @@ export default function HomeV2() {
             </Reveal>
             <Reveal delay={80}>
               <div className="v2-econ-card">
-                <div className="v2-econ-k">4–8 weeks to first leads</div>
-                <p>Setup takes 4–8 weeks. Your first workshop runs — and your first qualified leads and appointments arrive — toward the end of that window. The setup fee covers the build and that first workshop.</p>
+                <div className="v2-econ-k">4–8 weeks to first results</div>
+                <p>Setup takes 4–8 weeks. Your first campaign runs — and your first qualified leads and appointments arrive — toward the end of that window. The setup fee covers the build and that first campaign.</p>
               </div>
             </Reveal>
             <Reveal delay={160}>
@@ -421,6 +396,46 @@ export default function HomeV2() {
         </div>
       </section>
 
+      {/* JURISDICTIONS */}
+      <section className="v2-section" id="jurisdictions">
+        <div className="v2-wrap">
+          <Reveal>
+            <div className="v2-eyebrow"><span className="v2-eline" />Jurisdictions</div>
+            <h2 className="v2-h2">Jurisdictions we generate demand for.</h2>
+            <p className="v2-lead">Residency and citizenship programmes our campaigns run across — <strong>16+ and growing</strong>, matched to where your buyers actually are.</p>
+          </Reveal>
+          <Reveal>
+            <div className="v2-jur-grid">
+              {JURISDICTIONS.map((j, i) => (
+                <div key={i} className="v2-jur">
+                  <span className="v2-jur-flag">{j.f}</span>
+                  <span className="v2-jur-name">{j.n}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FIRMS WE WORK WITH (logo placeholders) */}
+      <section className="v2-section v2-section-off" id="firms">
+        <div className="v2-wrap">
+          <Reveal>
+            <div className="v2-eyebrow"><span className="v2-eline" />Firms we work with</div>
+            <h2 className="v2-h2">Trusted by firms across 16+ jurisdictions.</h2>
+            <p className="v2-lead">50+ firms in investment migration and cross-border structuring have run campaigns with FBS.</p>
+          </Reveal>
+          <Reveal>
+            <div className="v2-logos">
+              {[...Array(8)].map((_, i) => (
+                <div key={i} className="v2-logo-slot"><span>Logo</span></div>
+              ))}
+            </div>
+            <p className="v2-logos-note">Partner logos go here — drop in the real client marks and we'll place them.</p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="v2-section" id="faq">
         <div className="v2-wrap v2-wrap-narrow">
@@ -440,7 +455,7 @@ export default function HomeV2() {
           <div className="v2-cta-grid">
             <div className="v2-cta-text">
               <div className="v2-cta-eyebrow"><span className="v2-eline v2-eline-dark" />Let's scope your market</div>
-              <h2>Your growth engine, built for your offer.</h2>
+              <h2>Get qualified leads and appointments interested in your jurisdiction.</h2>
               <p>Tell us your jurisdiction and offer. We'll scope the funnel, send an expected cost-per-lead estimate for your market within 48 hours, and show you the platform.</p>
               <a className="v2-btn v2-btn-dark" href={PRIMARY_DEMO} target="_blank" rel="noopener noreferrer">Book a demo →</a>
             </div>
@@ -522,7 +537,7 @@ function Reveal({ children, delay = 0 }) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold: 0.15 });
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold: 0.12 });
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
   }, []);
@@ -606,12 +621,12 @@ const css = `
 .v2-hero-grid { position:absolute; inset:0; background-image:linear-gradient(to right,rgba(0,0,0,0.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,0.04) 1px,transparent 1px); background-size:56px 56px; -webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 28%, black 40%, transparent 100%); mask-image:radial-gradient(ellipse 70% 55% at 50% 28%, black 40%, transparent 100%); pointer-events:none; }
 .v2-hero-inner { position:relative; z-index:2; }
 .v2-pill { display:inline-flex; align-items:center; gap:10px; margin-bottom:28px; padding:6px 14px 6px 6px; background:var(--white); border:1px solid var(--border); border-radius:100px; }
-.v2-pill-badge { background:var(--lime); color:var(--black); font-size:10px; font-weight:800; padding:3px 10px; border-radius:100px; letter-spacing:.08em; }
+.v2-pill-badge { background:var(--lime); color:var(--black); font-size:10px; font-weight:800; padding:3px 10px; border-radius:100px; letter-spacing:.06em; }
 .v2-pill-text { font-size:12px; font-weight:500; color:var(--text); }
-.v2-hero h1 { font-size:clamp(40px,5.6vw,70px); font-weight:800; line-height:1.03; color:var(--black); max-width:960px; }
+.v2-hero h1 { font-size:clamp(40px,5.6vw,70px); font-weight:800; line-height:1.03; color:var(--black); max-width:980px; }
 .v2-accent { background-image:linear-gradient(transparent 60%, var(--lime) 60%, var(--lime) 90%, transparent 90%); -webkit-box-decoration-break:clone; box-decoration-break:clone; padding:0 1px; }
-.v2-hero-sub { font-size:clamp(20px,2.4vw,27px); font-weight:700; line-height:1.3; color:var(--text); max-width:760px; margin-top:26px; letter-spacing:-0.02em; }
-.v2-hero-desc { font-size:18px; line-height:1.65; color:var(--text2); max-width:640px; margin-top:18px; }
+.v2-hero-sub { font-size:clamp(20px,2.4vw,27px); font-weight:700; line-height:1.3; color:var(--text); max-width:780px; margin-top:26px; letter-spacing:-0.02em; }
+.v2-hero-desc { font-size:18px; line-height:1.65; color:var(--text2); max-width:660px; margin-top:18px; }
 .v2-hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:34px; }
 .v2-hero-proof { display:flex; align-items:center; gap:12px; margin-top:28px; font-size:14px; color:var(--text2); max-width:640px; line-height:1.5; }
 .v2-hero-proof strong { color:var(--black); font-weight:700; }
@@ -659,37 +674,52 @@ const css = `
 .v2-h2 { font-size:clamp(28px,3.6vw,46px); font-weight:800; line-height:1.08; max-width:880px; color:var(--black); }
 .v2-h2-light { color:var(--white); }
 .v2-gray { color:#B4B4B4; }
-.v2-lead { font-size:18px; line-height:1.6; color:var(--text2); max-width:640px; margin-top:18px; }
-
-/* STRIP */
-.v2-strip { padding:90px 0; border-bottom:1px solid var(--border); }
-.v2-strip-eyebrow { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--text2); margin-bottom:20px; display:inline-flex; align-items:center; gap:10px; }
-.v2-strip-h { font-size:clamp(26px,3.4vw,42px); font-weight:800; line-height:1.14; max-width:900px; color:var(--black); }
-.v2-strip-p { font-size:18px; line-height:1.65; color:var(--text2); max-width:720px; margin-top:22px; }
-.v2-strip-p strong { color:var(--black); font-weight:700; }
+.v2-lead { font-size:18px; line-height:1.6; color:var(--text2); max-width:660px; margin-top:18px; }
+.v2-lead strong { color:var(--black); font-weight:700; }
 
 /* SECTIONS */
 .v2-section { padding:96px 0; }
 .v2-section-off { background:var(--off); }
 .v2-section-dark { background:var(--black); }
 
+/* THE SYSTEM */
+.v2-sys-track { position:relative; margin-top:56px; }
+.v2-sys-track::before { content:''; position:absolute; top:7px; left:10%; right:10%; height:1px; background:var(--lime2); opacity:.45; }
+.v2-sys-cols { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+.v2-sys-col { display:flex; flex-direction:column; }
+.v2-sys-dot { width:14px; height:14px; border-radius:50%; background:var(--lime); margin:0 auto 30px; position:relative; z-index:2; box-shadow:0 0 0 5px var(--off); }
+.v2-sys-card { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:22px; height:100%; transition:transform .25s, box-shadow .25s, border-color .25s; }
+.v2-sys-card:hover { transform:translateY(-4px); box-shadow:0 20px 44px -22px rgba(0,0,0,0.2); border-color:var(--lime2); }
+.v2-sys-cardhead { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.v2-sys-icon { width:40px; height:40px; border-radius:10px; background:var(--lime-soft); color:var(--lime-dark); display:flex; align-items:center; justify-content:center; }
+.v2-sys-n { font-size:15px; font-weight:800; color:#C9C9C9; }
+.v2-sys-card h3 { font-size:17px; font-weight:800; margin-bottom:8px; line-height:1.2; }
+.v2-sys-card p { font-size:13.5px; line-height:1.55; color:var(--text2); }
+
+/* COMPARE */
+.v2-compare { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:52px; }
+.v2-cmp { border-radius:18px; padding:34px; height:100%; }
+.v2-cmp-bad { background:var(--off); border:1px solid var(--border); }
+.v2-cmp-good { background:var(--black); border:1px solid var(--black); position:relative; overflow:hidden; }
+.v2-cmp-good::after { content:''; position:absolute; top:-40%; right:-20%; width:60%; height:140%; background:radial-gradient(circle, rgba(170,255,69,0.14), transparent 70%); pointer-events:none; }
+.v2-cmp-label { font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-bottom:22px; }
+.v2-cmp-bad .v2-cmp-label { color:var(--muted); }
+.v2-cmp-good .v2-cmp-label { color:var(--lime); position:relative; z-index:1; }
+.v2-cmp ul { list-style:none; display:flex; flex-direction:column; gap:16px; }
+.v2-cmp li { display:flex; align-items:flex-start; gap:13px; font-size:18px; font-weight:600; position:relative; z-index:1; }
+.v2-cmp-bad li { color:var(--muted); }
+.v2-cmp-good li { color:var(--white); }
+.v2-cmp-good li:last-child { color:var(--lime); font-weight:800; }
+.v2-cmp-dash { color:#C4C4C4; flex:0 0 auto; }
+.v2-cmp-check { color:var(--lime); font-weight:800; flex:0 0 auto; }
+
 /* DELIVERABLES */
-.v2-deliver-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:52px; }
+.v2-deliver-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:52px; }
 .v2-deliver-card { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:32px; height:100%; transition:transform .25s, box-shadow .25s; }
 .v2-deliver-card:hover { transform:translateY(-4px); box-shadow:0 24px 50px -24px rgba(0,0,0,0.18); }
 .v2-deliver-tag { font-size:10px; font-weight:800; letter-spacing:.1em; color:var(--lime-dark); margin-bottom:16px; }
 .v2-deliver-card h3 { font-size:22px; font-weight:800; margin-bottom:12px; }
 .v2-deliver-card p { font-size:15px; line-height:1.65; color:var(--text2); }
-
-/* PILLARS */
-.v2-pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:52px; }
-.v2-pillar { border:1px solid var(--border); border-radius:16px; padding:32px; height:100%; background:var(--white); border-top:3px solid var(--lime2); }
-.v2-pillar-n { font-size:13px; font-weight:800; color:var(--lime-dark); letter-spacing:.08em; margin-bottom:14px; }
-.v2-pillar h3 { font-size:21px; font-weight:800; margin-bottom:12px; }
-.v2-pillar p { font-size:15px; line-height:1.65; color:var(--text2); margin-bottom:18px; }
-.v2-pillar-list { list-style:none; display:flex; flex-direction:column; gap:9px; }
-.v2-pillar-list li { display:flex; align-items:flex-start; gap:9px; font-size:14px; font-weight:600; color:var(--text); }
-.v2-check { color:var(--lime-dark); font-weight:800; flex:0 0 auto; }
 
 /* ECONOMICS */
 .v2-econ-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:52px; }
@@ -706,6 +736,19 @@ const css = `
 .v2-badge.same { background:var(--off); color:var(--muted); border:1px solid var(--border); }
 .v2-who-card h3 { font-size:20px; font-weight:800; margin-bottom:10px; }
 .v2-who-card p { font-size:15px; line-height:1.6; color:var(--text2); }
+
+/* JURISDICTIONS */
+.v2-jur-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:52px; }
+.v2-jur { display:flex; align-items:center; gap:12px; padding:16px 18px; border:1px solid var(--border); border-radius:12px; background:var(--white); transition:border-color .2s, transform .2s; }
+.v2-jur:hover { border-color:var(--lime2); transform:translateY(-2px); }
+.v2-jur-flag { font-size:22px; line-height:1; flex:0 0 auto; }
+.v2-jur-name { font-size:14px; font-weight:700; color:var(--text); }
+
+/* FIRMS / LOGOS */
+.v2-logos { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:52px; }
+.v2-logo-slot { height:84px; border:1px dashed #D4D4D0; border-radius:12px; background:var(--white); display:flex; align-items:center; justify-content:center; }
+.v2-logo-slot span { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#C2C2C2; }
+.v2-logos-note { font-size:13px; color:var(--muted); margin-top:18px; }
 
 /* FAQ */
 .v2-faq { margin-top:40px; border-top:1px solid var(--border); }
@@ -744,11 +787,17 @@ const css = `
 
 /* RESPONSIVE */
 @media (max-width:980px) {
-  .v2-deliver-grid, .v2-pillars, .v2-econ-grid { grid-template-columns:1fr; }
+  .v2-deliver-grid, .v2-econ-grid { grid-template-columns:1fr; }
+  .v2-sys-cols { grid-template-columns:1fr 1fr; }
+  .v2-sys-track::before { display:none; }
+  .v2-sys-dot { display:none; }
+  .v2-jur-grid { grid-template-columns:repeat(3,1fr); }
+  .v2-logos { grid-template-columns:repeat(3,1fr); }
   .v2-cta-grid { grid-template-columns:1fr; gap:36px; }
 }
 @media (max-width:760px) {
-  .v2-who-grid { grid-template-columns:1fr; }
+  .v2-who-grid, .v2-compare, .v2-sys-cols { grid-template-columns:1fr; }
+  .v2-jur-grid, .v2-logos { grid-template-columns:repeat(2,1fr); }
   .v2-nav-right { gap:14px; }
   .v2-navlink { display:none; }
   .v2-wrap { padding:0 20px; }
@@ -757,5 +806,6 @@ const css = `
   .v2-mock-appt { display:none; }
   .v2-form-row { grid-template-columns:1fr; }
   .v2-logo-tag { display:none; }
+  .v2-cmp li { font-size:16px; }
 }
 `;
